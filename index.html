@@ -1,0 +1,1200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover America's cities through thoughtfully curated monthly boxes featuring local businesses, products, and culture.">
+  <title>Marlowby — A Little Box of Somewhere</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"
+
+  <style>
+    :root {
+      --cream: #F8F5EF;
+      --white: #FFFDF9;
+      --brown: #382B25;
+      --muted: #82746B;
+      --terracotta: #B96F53;
+      --light-terracotta: #E9D1C2;
+      --sage: #8B927B;
+      --border: #E8E0D7;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--brown);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /* NAVIGATION */
+
+    .announcement {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    header {
+      height: 82px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 31px;
+      font-weight: 600;
+      letter-spacing: -1.5px;
+    }
+
+    .logo span {
+      color: var(--terracotta);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+    .nav-cta {
+      background: var(--brown);
+      color: white;
+      padding: 12px 21px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--terracotta);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: none;
+      color: var(--brown);
+      font-size: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 65px 8%;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--terracotta);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(45px, 5.5vw, 76px);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 em {
+      color: var(--terracotta);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      max-width: 440px;
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--terracotta);
+      color: white;
+      padding: 15px 27px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: 1px solid var(--terracotta);
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      background: var(--brown);
+      border-color: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-left: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--brown);
+      padding-bottom: 4px;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 510px;
+    }
+
+    .hero-image img {
+      height: 100%;
+      object-position: center;
+    }
+
+    .image-note {
+      position: absolute;
+      bottom: 22px;
+      left: -25px;
+      background: var(--white);
+      padding: 18px 24px;
+      box-shadow: 0 5px 25px #382b2515;
+    }
+
+    .image-note small {
+      display: block;
+      font-size: 9px;
+      color: var(--terracotta);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .image-note strong {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    /* DIVIDER / MARQUEE */
+
+    .marquee {
+      background: var(--light-terracotta);
+      padding: 20px;
+      text-align: center;
+      color: var(--brown);
+      font-family: var(--serif);
+      font-size: 19px;
+      letter-spacing: 1px;
+    }
+
+    .marquee span {
+      margin: 0 20px;
+      color: var(--terracotta);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 105px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 55px;
+    }
+
+    .section-heading h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(34px, 4vw, 49px);
+      line-height: 1.2;
+      margin-bottom: 17px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* HOW IT WORKS */
+
+    .how-it-works {
+      background: var(--white);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 45px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .step {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .step-number {
+      width: 58px;
+      height: 58px;
+      border: 1px solid var(--light-terracotta);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      font-family: var(--serif);
+      font-size: 23px;
+      color: var(--terracotta);
+    }
+
+    .step h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* FEATURED CITIES */
+
+    .cities {
+      background: var(--cream);
+    }
+
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .city-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .city-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px #382b2512;
+    }
+
+    .city-image {
+      height: 310px;
+      overflow: hidden;
+    }
+
+    .city-image img {
+      height: 100%;
+      transition: transform 0.5s;
+    }
+
+    .city-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .city-info {
+      padding: 25px;
+    }
+
+    .city-tag {
+      color: var(--terracotta);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .city-info h3 {
+      font-family: var(--serif);
+      font-size: 29px;
+      font-weight: 500;
+      margin: 8px 0;
+    }
+
+    .city-info p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    .city-link {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 4px;
+    }
+
+    /* LOCAL BUSINESSES */
+
+    .community {
+      background: var(--brown);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .community-image {
+      height: 450px;
+    }
+
+    .community-image img {
+      height: 100%;
+    }
+
+    .community h2 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 53px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .community p {
+      color: #D5C9BF;
+      font-size: 14px;
+      line-height: 2;
+      margin-bottom: 28px;
+    }
+
+    .community .eyebrow {
+      color: #D69B7E;
+    }
+
+    .community .button {
+      background: transparent;
+      border-color: #D69B7E;
+      color: white;
+    }
+
+    .community .button:hover {
+      background: var(--terracotta);
+    }
+
+    /* PRICING */
+
+    .pricing {
+      background: var(--white);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      padding: 38px 28px;
+      text-align: center;
+      position: relative;
+      background: var(--cream);
+    }
+
+    .price-card.featured {
+      background: var(--brown);
+      color: white;
+      border-color: var(--brown);
+      transform: translateY(-10px);
+    }
+
+    .popular {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--terracotta);
+      color: white;
+      padding: 6px 17px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .price-card h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-family: var(--serif);
+      font-size: 45px;
+      margin: 18px 0 5px;
+    }
+
+    .price small {
+      font-family: var(--sans);
+      font-size: 12px;
+    }
+
+    .price-card > p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .price-card.featured > p {
+      color: #D5C9BF;
+    }
+
+    .price-card ul {
+      list-style: none;
+      text-align: left;
+      margin: 25px 0;
+    }
+
+    .price-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .price-card.featured li {
+      border-color: #63534A;
+    }
+
+    .price-card .button {
+      width: 100%;
+    }
+
+    .price-card.featured .button {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* TESTIMONIAL */
+
+    .testimonial {
+      background: var(--light-terracotta);
+      text-align: center;
+      padding: 90px 15%;
+    }
+
+    .quote-mark {
+      font-family: var(--serif);
+      font-size: 70px;
+      color: var(--terracotta);
+      line-height: 1;
+    }
+
+    .testimonial blockquote {
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.5;
+      margin: 10px auto 25px;
+      max-width: 800px;
+    }
+
+    .testimonial cite {
+      font-size: 11px;
+      font-style: normal;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter {
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-family: var(--serif);
+      font-size: 44px;
+      font-weight: 400;
+      margin-bottom: 15px;
+    }
+
+    .newsletter p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 470px;
+      margin: auto;
+      gap: 8px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 15px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      outline: none;
+      font-family: var(--sans);
+    }
+
+    .newsletter-form input:focus {
+      border-color: var(--terracotta);
+    }
+
+    .newsletter-form button {
+      border: none;
+    }
+
+    #form-message {
+      margin-top: 15px;
+      color: var(--sage);
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: var(--brown);
+      color: white;
+      padding: 65px 8% 25px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 50px;
+    }
+
+    .footer-brand .logo {
+      font-size: 34px;
+    }
+
+    .footer-brand p {
+      color: #C5B8AE;
+      font-size: 12px;
+      max-width: 260px;
+      margin-top: 15px;
+      line-height: 1.9;
+    }
+
+    .footer-column h4 {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .footer-column a {
+      display: block;
+      color: #C5B8AE;
+      font-size: 12px;
+      margin-bottom: 12px;
+      transition: color 0.2s;
+    }
+
+    .footer-column a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #5A4C43;
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      color: #C5B8AE;
+      font-size: 10px;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 850px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 60px 6%;
+        gap: 30px;
+      }
+
+      .hero-image {
+        height: 400px;
+      }
+
+      section {
+        padding: 80px 6%;
+      }
+
+      .city-image {
+        height: 230px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      header {
+        height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 25px;
+        background: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+      }
+
+      .hero-image {
+        height: 370px;
+      }
+
+      .image-note {
+        left: 10px;
+      }
+
+      .steps,
+      .city-grid,
+      .pricing-grid,
+      .community {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        gap: 15px;
+      }
+
+      .city-image {
+        height: 300px;
+      }
+
+      .community {
+        gap: 35px;
+      }
+
+      .community-image {
+        height: 330px;
+      }
+
+      .price-card.featured {
+        transform: none;
+      }
+
+      .testimonial {
+        padding: 75px 8%;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form button {
+        padding: 15px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    A new city is waiting for you. Discover somewhere new with Marlowby.
+  </div>
+
+  <header>
+    <a href="#" class="logo">marlowby<span>.</span></a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav id="navigation">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#cities">Explore Cities</a>
+      <a href="#our-mission">Our Story</a>
+      <a href="#pricing">Subscriptions</a>
+      <a href="#pricing" class="nav-cta">Get Started ↗</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">A little box of somewhere ♡</div>
+
+        <h1>There's a whole world in your <em>own backyard.</em></h1>
+
+        <p class="hero-description">
+          Discover the heart of America's cities, one thoughtfully
+          curated box at a time. Meet local makers, uncover hidden
+          gems, and bring a little piece of somewhere new home.
+        </p>
+
+        <a href="#pricing" class="button">Find Your Next City →</a>
+        <a href="#how-it-works" class="text-link">Discover how it works</a>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1100"
+          alt="Thoughtfully packaged curated gift box"
+        >
+
+        <div class="image-note">
+          <small>This month's destination</small>
+          <strong>Charleston, SC</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee">
+      LOCAL FINDS <span>✳</span> NEW EXPERIENCES
+      <span>✳</span> SMALL BUSINESSES <span>✳</span>
+      BIG DISCOVERIES
+    </div>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="section-heading">
+        <div class="eyebrow">The Marlowby experience</div>
+        <h2>Three steps. Endless discoveries.</h2>
+        <p>
+          Exploring somewhere new has never been easier.
+          Here's how a little box can take you a long way.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01</div>
+          <h3>Choose Your Plan</h3>
+          <p>
+            Find the subscription that fits your lifestyle.
+            Whether you're exploring for a month or the whole year,
+            there's a little adventure waiting for you.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">02</div>
+          <h3>Meet a New City</h3>
+          <p>
+            Each month, we travel to a different American city,
+            discovering its culture, local makers, independent
+            shops, and one-of-a-kind experiences.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">03</div>
+          <h3>Unbox Somewhere New</h3>
+          <p>
+            Your curated box arrives at your doorstep, filled with
+            handpicked treasures and stories from the people
+            who make each city special.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CITIES -->
+
+    <section class="cities" id="cities">
+      <div class="section-heading">
+        <div class="eyebrow">Take a little look around</div>
+        <h2>Every city has a story.</h2>
+        <p>
+          From coastal charm to bustling city streets,
+          discover the places that make America extraordinary.
+        </p>
+      </div>
+
+      <div class="city-grid">
+
+        <article class="city-card">
+          <div class="city-image">
+            <img
+              src="https://images.unsplash.com/photo-1570839279143-3b7c5f7b6e1d?w=900"
+              alt="Historic Charleston architecture"
+              loading="lazy"
+            >
+          </div>
+          <div class="city-info">
+            <div class="city-tag">Featured destination · 01</div>
+            <h3>Charleston, SC</h3>
+            <p>
+              Southern hospitality, handmade goods, coastal
+              flavors, and centuries of history.
+            </p>
+            <a href="#pricing" class="city-link">Explore the box →</a>
+          </div>
+        </article>
+
+        <article class="city-card">
+          <div class="city-image">
+            <img
+              src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=900"
+              alt="New York City skyline"
+              loading="lazy"
+            >
+          </div>
+          <div class="city-info">
+            <div class="city-tag">Coming soon · 02</div>
+            <h3>New York, NY</h3>
+            <p>
+              Independent boutiques, iconic treats, creative
+              communities, and city energy.
+            </p>
+            <a href="#pricing" class="city-link">Discover more →</a>
+          </div>
+        </article>
+
+        <article class="city-card">
+          <div class="city-image">
+            <img
+              src="https://images.unsplash.com/photo-1535498730771-e735b998cd64?w=900"
+              alt="Colorful San Francisco cityscape"
+              loading="lazy"
+            >
+          </div>
+          <div class="city-info">
+            <div class="city-tag">Coming soon · 03</div>
+            <h3>San Francisco, CA</h3>
+            <p>
+              Artisan coffee, independent creators, neighborhood
+              favorites, and West Coast culture.
+            </p>
+            <a href="#pricing" class="city-link">Discover more →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- OUR MISSION -->
+
+    <section class="community" id="our-mission">
+
+      <div class="community-image">
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1100"
+          alt="Independent local retail shop"
+          loading="lazy"
+        >
+      </div>
+
+      <div>
+        <div class="eyebrow">More than just a box</div>
+
+        <h2>Big love for the little businesses.</h2>
+
+        <p>
+          Behind every neighborhood is a community of people
+          creating something special. At Marlowby, we believe
+          those stories deserve to travel.
+        </p>
+
+        <p>
+          That's why we partner with independent makers,
+          family-owned shops, and local businesses to bring
+          their products to new doorsteps across the country.
+          Every box is an opportunity to discover something
+          wonderful while supporting the people behind it.
+        </p>
+
+        <a href="#newsletter" class="button">Get to Know Us →</a>
+      </div>
+
+    </section>
+
+    <!-- SUBSCRIPTION PLANS -->
+
+    <section class="pricing" id="pricing">
+      <div class="section-heading">
+        <div class="eyebrow">Your next adventure starts here</div>
+        <h2>A little something for everyone.</h2>
+        <p>
+          Pick your pace, and we'll take care of the discoveries.
+          Every plan includes a new city and a box full of local finds.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <article class="price-card">
+          <h3>The Weekend Wanderer</h3>
+          <div class="price">$34<small> / month</small></div>
+          <p>For the curious occasional explorer.</p>
+
+          <ul>
+            <li>✓ One curated city box</li>
+            <li>✓ 3–4 locally sourced products</li>
+            <li>✓ City discovery guide</li>
+            <li>✓ Monthly destination reveal</li>
+          </ul>
+
+          <a href="#newsletter" class="button">Choose This Plan</a>
+        </article>
+
+        <article class="price-card featured">
+          <div class="popular">Most Popular</div>
+          <h3>The City Collector</h3>
+          <div class="price">$49<small> / month</small></div>
+          <p>For the always-curious adventurer.</p>
+
+          <ul>
+            <li>✓ One premium curated city box</li>
+            <li>✓ 5–7 locally sourced products</li>
+            <li>✓ Exclusive city discovery guide</li>
+            <li>✓ Special maker stories</li>
+            <li>✓ Priority access to new boxes</li>
+          </ul>
+
+          <a href="#newsletter" class="button">Choose This Plan</a>
+        </article>
+
+        <article class="price-card">
+          <h3>The Grand Explorer</h3>
+          <div class="price">$59<small> / month</small></div>
+          <p>For those who want the whole experience.</p>
+
+          <ul>
+            <li>✓ One deluxe curated city box</li>
+            <li>✓ 7–9 locally sourced products</li>
+            <li>✓ Premium city discovery guide</li>
+            <li>✓ Exclusive maker stories</li>
+            <li>✓ Bonus seasonal surprises</li>
+          </ul>
+
+          <a href="#newsletter" class="button">Choose This Plan</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+
+    <section class="testimonial">
+      <div class="quote-mark">“</div>
+      <blockquote>
+        I never knew how much I was missing out on until
+        I started exploring places through the eyes of
+        the people who call them home.
+      </blockquote>
+      <cite>A little love from the Marlowby community</cite>
+    </section>
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter" id="newsletter">
+      <div class="eyebrow">Your next destination awaits</div>
+      <h2>Somewhere new is calling.</h2>
+      <p>
+        Be the first to hear about our launch, upcoming cities,
+        and little discoveries along the way.
+      </p>
+
+      <form class="newsletter-form" id="newsletter-form">
+        <input
+          type="email"
+          id="email"
+          placeholder="Your email address"
+          aria-label="Your email address"
+          required
+        >
+        <button type="submit" class="button">Join the Journey →</button>
+      </form>
+
+      <div id="form-message" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-top">
+
+      <div class="footer-brand">
+        <a href="#" class="logo">marlowby<span>.</span></a>
+        <p>
+          A little box of somewhere. Bringing local stories,
+          small businesses, and American cities a little closer
+          to home.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#cities">Featured Cities</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Subscriptions</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Our Story</h4>
+        <a href="#our-mission">Our Mission</a>
+        <a href="#our-mission">Local Partners</a>
+        <a href="#newsletter">Contact</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Follow Along</h4>
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">TikTok</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2027 Marlowby. All rights reserved.</span>
+      <span>Made with curiosity ♡ Somewhere is waiting.</span>
+    </div>
+  </footer>
+
+  <script>
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navigation = document.getElementById("navigation");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", isOpen);
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // NEWSLETTER FORM DEMO
+
+    document.getElementById("newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("form-message");
+
+      message.textContent = "Thanks for joining the journey! ♡";
+
+      console.log("Newsletter signup:", email);
+
+      event.target.reset();
+    });
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
